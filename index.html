@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Hunting - A Novel of Adventure and Destiny</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Garamond', serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.9), rgba(15, 52, 96, 0.9)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="compass" x="0" y="0" width="200" height="200" patternUnits="userSpaceOnUse"><circle cx="100" cy="100" r="80" fill="none" stroke="%23d4af37" stroke-width="2" opacity="0.1"/><line x1="100" y1="20" x2="100" y2="180" stroke="%23d4af37" opacity="0.1"/><line x1="20" y1="100" x2="180" y2="100" stroke="%23d4af37" opacity="0.1"/></pattern></defs><rect width="1200" height="600" fill="%231a1a2e"/><rect width="1200" height="600" fill="url(%23compass)"/></svg>');
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            animation: glow 4s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            color: #d4af37;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5), 0 0 60px rgba(212, 175, 55, 0.3);
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+            z-index: 1;
+            font-weight: normal;
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            color: #a89968;
+            margin-bottom: 2rem;
+            z-index: 1;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 30px;
+            animation: bounce 2s infinite;
+            z-index: 1;
+            color: #d4af37;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        section {
+            padding: 80px 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .story-section {
+            background: linear-gradient(to bottom, rgba(22, 33, 62, 0.8), rgba(15, 52, 96, 0.8));
+            border-left: 4px solid #d4af37;
+            border-radius: 0 8px 8px 0;
+            padding: 60px;
+            margin: 40px auto;
+            position: relative;
+        }
+
+        .story-section::before {
+            content: '◆';
+            position: absolute;
+            left: -20px;
+            top: 20px;
+            font-size: 2rem;
+            color: #d4af37;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            color: #a89968;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #d0d0d0;
+            margin-bottom: 15px;
+        }
+
+        .characters {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .character-card {
+            background: rgba(212, 175, 55, 0.05);
+            border: 2px solid #d4af37;
+            padding: 30px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .character-card:hover {
+            background: rgba(212, 175, 55, 0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .character-card h4 {
+            font-size: 1.4rem;
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+        .character-card p {
+            font-size: 1rem;
+            color: #b0b0b0;
+        }
+
+        .treasure-map {
+            background: linear-gradient(to bottom, #2a2a1a, #1a1a1a);
+            border: 3px dashed #d4af37;
+            padding: 40px;
+            margin: 40px 0;
+            text-align: center;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .treasure-map::after {
+            content: '🗺️';
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 3rem;
+            opacity: 0.3;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline-item {
+            margin-bottom: 40px;
+            padding-left: 50px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: #d4af37;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 9px;
+            top: 20px;
+            width: 2px;
+            height: 40px;
+            background: #d4af37;
+            opacity: 0.5;
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .timeline-item h4 {
+            color: #d4af37;
+            margin-bottom: 5px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #808080;
+            border-top: 1px solid #d4af37;
+            margin-top: 60px;
+        }
+
+        .divider {
+            text-align: center;
+            color: #d4af37;
+            font-size: 2rem;
+            margin: 40px 0;
+            letter-spacing: 10px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+
+            .tagline {
+                font-size: 1.1rem;
+            }
+
+            section {
+                padding: 40px 20px;
+            }
+
+            .story-section {
+                padding: 30px;
+            }
+
+            .characters {
+                grid-template-columns: 1fr;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            h3 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>GRAND HUNTING</h1>
+        <p class="tagline">A Novel of Destiny, Treasure, and Forbidden Love</p>
+        <div class="scroll-hint">↓</div>
+    </header>
+
+    <section class="story-section">
+        <h2>The Tale</h2>
+        <p>
+            In the shadow of family legacy, two souls are drawn to the same prize—a treasure 
+            thought lost to time, hidden by their great-great grandfather. Neither knows the other is searching.
+            Neither knows what they will find.
+        </p>
+        <p>
+            What begins as a fierce competition transforms into something neither of them expected. 
+            As rivalry gives way to partnership, and attraction grows between them, a shocking revelation 
+            threatens everything: they are bound by blood. But the blood that binds them is not so distant 
+            as to prevent what their hearts have already decided.
+        </p>
+        <p>
+            Faced with this impossible truth, they make an impossible choice. Love wins. Marriage follows. 
+            And in the quiet moments after their vows, they discover something their ancestor left behind—
+            another map. Another treasure. Another adventure calling to them.
+        </p>
+        <p>
+            The hunt continues. But this time, they hunt together.
+        </p>
+    </section>
+
+    <div class="divider">◆ ◆ ◆</div>
+
+    <section class="story-section">
+        <h2>The Hunters</h2>
+        <div class="characters">
+            <div class="character-card">
+                <h4>The Seeker</h4>
+                <p>
+                    Driven by curiosity and family pride, they've studied every clue, 
+                    followed every lead. What they didn't expect was competition—or connection.
+                </p>
+            </div>
+            <div class="character-card">
+                <h4>The Rival</h4>
+                <p>
+                    Equally determined, equally lost in the pursuit of legacy. 
+                    Neither knows they share more than just the same hunt.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="treasure-map">
+        <h3 style="color: #d4af37; margin: 0;">The First Treasure</h3>
+        <p style="margin-top: 10px; color: #a89968;">Found. Shared. Changed everything.</p>
+    </div>
+
+    <section class="story-section">
+        <h2>The Journey</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h4>The Hunt Begins</h4>
+                <p>Two paths converge on the same prize, neither knowing the other exists.</p>
+            </div>
+            <div class="timeline-item">
+                <h4>The Meeting</h4>
+                <p>Competition turns to confrontation. Confrontation turns to something neither expected.</p>
+            </div>
+            <div class="timeline-item">
+                <h4>The Revelation</h4>
+                <p>A family secret emerges, threatening to tear them apart before they truly began.</p>
+            </div>
+            <div class="timeline-item">
+                <h4>The Choice</h4>
+                <p>Love or duty? Family or each other? The decision changes everything.</p>
+            </div>
+            <div class="timeline-item">
+                <h4>The Union</h4>
+                <p>They choose each other. Marriage binds them, but another mystery awaits.</p>
+            </div>
+            <div class="timeline-item">
+                <h4>The Second Treasure</h4>
+                <p>A new map appears. A new adventure begins. Together, this time.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider">◆ ◆ ◆</div>
+
+    <section class="story-section">
+        <h2>More to Come</h2>
+        <p>
+            Grand Hunting is a story of adventure, romance, and the treasures we find in the most unexpected places.
+        </p>
+        <p style="margin-top: 30px; font-style: italic; color: #a89968;">
+            "In pursuing fortune, they discovered something far more valuable: each other."
+        </p>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Grand Hunting. A Novel of Adventure and Destiny.</p>
+        <p style="margin-top: 10px; font-size: 0.9rem;">Pursuit. Discovery. Love.</p>
+    </footer>
+</body>
+</html>
